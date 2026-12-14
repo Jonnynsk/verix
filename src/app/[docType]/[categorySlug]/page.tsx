@@ -6,7 +6,7 @@ import productsData from "@/data/products.json";
 import { ProductsTable } from "./ProductsTable";
 import { SeoContent } from "./SeoContent";
 import { DocInfoNotice } from "./DocInfoNotice";
-import { SocialCta } from "@/components/SocialCta";
+// import { SocialCta } from "@/components/SocialCta";
 import { seoPathUrl, SEO_CANONICAL_URL, SEO_SITE_NAME } from "@/constants/seo";
 import { PHONE_TEL, SITE_EMAIL } from "@/constants/site";
 
@@ -205,7 +205,7 @@ export default async function ProgrammaticSeoPage({ params }: PageProps) {
       <SeoContent html={finalSeoHtml} />
 
       {/* Social CTA Block */}
-      <SocialCta />
+      {/* <SocialCta /> */}
     </>
   );
 }
