@@ -19,20 +19,22 @@
   &__content {
     position: relative;
     width: 100%;
-    max-width: 400px;
+    max-width: 500px;
     background: $color-white;
-    padding: $space-6;
-    border-radius: $radius-lg;
+    padding: $space-8;
+    border-radius: 20px;
     box-shadow: $shadow-card-soft;
   }
 
   &__close {
     position: absolute;
-    right: $space-4;
-    top: $space-4;
+    right: $space-5;
+    top: $space-5;
     cursor: pointer;
     background: none;
     border: none;
+    font-size: 1.5rem;
+    line-height: 1;
     color: $color-slate-400;
     &:hover { color: $color-slate-900; }
   }
@@ -44,10 +46,18 @@
     color: $color-slate-900;
   }
 
-  &__subtitle {
+  &__header {
+    margin-bottom: $space-6;
+  }
+
+  &__product {
     margin: $space-1 0 0 0;
     font-size: 0.875rem;
-    color: $color-slate-500;
+    color: $color-slate-600;
+  }
+
+  &__icon {
+    display: none;
   }
 
   &__actions {
@@ -62,46 +72,49 @@
     align-items: center;
     justify-content: center;
     padding: $space-3 $space-4;
-    border-radius: $radius-md;
+    border-radius: 12px;
     font-weight: 600;
     color: $color-white;
     text-decoration: none;
-    transition: background 0.15s ease;
+    transition: background 0.2s ease;
 
-    &--wa { background: #25D366; &:hover { background: #20bd5a; } }
+    &--wa { background: #25D366; &:hover { background: #1ebe57; } }
     &--tg { background: #0088cc; &:hover { background: #0077b5; } }
     &--vk { background: #0077ff; &:hover { background: #0066d6; } }
   }
 
   &__clipboard {
-    margin-top: $space-4;
-    padding: $space-3;
+    margin-top: $space-6;
+    padding: $space-4;
     background: $color-slate-50;
-    border-radius: $radius-md;
-    border: 1px dashed $color-slate-400;
+    border-radius: 12px;
+    border: 1px solid $color-slate-200;
   }
 
   &__clipboardText {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     color: $color-slate-600;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    line-height: 1.5;
   }
 
   &__copyBtn {
     display: block;
     width: 100%;
-    margin-top: $space-2;
-    padding: $space-1;
-    font-size: 0.75rem;
-    color: $color-cyan-700;
+    margin-top: $space-3;
+    padding: $space-2;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $color-slate-700;
     cursor: pointer;
-    background: none;
-    border: 1px solid $color-cyan-200;
-    border-radius: $radius-sm;
-    &:hover { background: $color-cyan-50; }
+    background: $color-white;
+    border: 1px solid $color-slate-400;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    &:hover { background: $color-slate-100; border-color: $color-slate-400; }
   }
 }
