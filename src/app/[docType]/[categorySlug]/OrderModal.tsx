@@ -74,7 +74,7 @@ export function OrderModal({ isOpen, onClose, productName }: OrderModalProps) {
             WhatsApp
           </a>
           <a
-            href={`https://t.me/verix_order_bot?text=${encodedMessage}`}
+            href={`https://t.me/Jonnynsk7?text=${encodedMessage}`}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => ymFunc(ETargets.Telegram)}
