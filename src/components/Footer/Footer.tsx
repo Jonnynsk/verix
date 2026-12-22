@@ -1,11 +1,5 @@
 import { HeaderLogo } from "@/components/Header/HeaderLogo";
-import {
-  LEGAL_ENTITY,
-  PHONE_DISPLAY,
-  PHONE_TEL,
-  SITE_ADDRESS,
-  SITE_EMAIL,
-} from "@/constants/site";
+import { LEGAL_ENTITY, SITE_ADDRESS, SITE_EMAIL } from "@/constants/site";
 import {
   FOOTER_COMPANY,
   FOOTER_LEGAL,
@@ -14,6 +8,7 @@ import {
 } from "./constants";
 import { FooterLink } from "./FooterLink";
 import { FooterSocialIcons } from "./FooterSocialIcons";
+import { FooterPhoneLink } from "./FooterPhoneLink";
 
 import styles from "./Footer.module.scss";
 
@@ -112,12 +107,7 @@ export function Footer() {
                     <span className={styles.footer__contactLabel}>
                       Бесплатно по РФ
                     </span>
-                    <a
-                      className={styles.footer__contactValue}
-                      href={`tel:${PHONE_TEL}`}
-                    >
-                      {PHONE_DISPLAY}
-                    </a>
+                    <FooterPhoneLink />
                   </div>
                 </div>
               </li>
@@ -176,7 +166,7 @@ export function Footer() {
 
           <div className={styles.footer__meta}>
             <p className={styles.footer__copyright}>
-            © {year} Сертификационный центр ВЕРИКС. Все права защищены.
+              © {year} Сертификационный центр ВЕРИКС. Все права защищены.
             </p>
             <ul className={styles.footer__legal}>
               {FOOTER_LEGAL.map((item) => (

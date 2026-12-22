@@ -21,4 +21,5 @@ export enum ETargets {
   Whatsapp = "whatsapp",
   Telegram = "telegram",
   Vkontakte = "vkontakte",
+  Phone = "phone",
 }

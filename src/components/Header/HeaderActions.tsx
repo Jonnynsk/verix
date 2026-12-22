@@ -1,6 +1,10 @@
+"use client";
+
 import { ScrollToAnchorLink } from "@/components/ScrollToAnchorLink";
 
 import { PHONE_DISPLAY, PHONE_TEL } from "./constants";
+import { ymFunc } from "@/helpers";
+import { ETargets } from "@/constants/site";
 import { PhoneIcon } from "./PhoneIcon";
 
 import styles from "./HeaderActions.module.scss";
@@ -25,7 +29,11 @@ export function HeaderActions({
         <span className={styles.headerActions__iconCircle}>
           <PhoneIcon />
         </span>
-        <a className={styles.headerActions__phone} href={`tel:${PHONE_TEL}`}>
+        <a
+          className={styles.headerActions__phone}
+          href={`tel:${PHONE_TEL}`}
+          onClick={() => ymFunc(ETargets.Phone)}
+        >
           {PHONE_DISPLAY}
         </a>
       </div>

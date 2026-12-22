@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 
-import {
-  LEGAL_ENTITY,
-  PHONE_DISPLAY,
-  PHONE_TEL,
-  SITE_EMAIL,
-} from "@/constants/site";
+import { LEGAL_ENTITY, SITE_EMAIL } from "@/constants/site";
 import { SEO_SITE_NAME } from "@/constants/seo";
 
+import { PrivacyPhoneLink } from "./PrivacyPhoneLink";
 import styles from "./privacy.module.scss";
 
 export const metadata: Metadata = {
@@ -49,7 +45,10 @@ export default function PrivacyPage() {
                 персональных данных (далее — Политика) применяется ко всей
                 информации, которую Оператор может получить о посетителях
                 веб-сайта{" "}
-                <a className={styles.privacy__link} href="https://verix-cert.ru">
+                <a
+                  className={styles.privacy__link}
+                  href="https://verix-cert.ru"
+                >
                   https://verix-cert.ru
                 </a>
                 .
@@ -100,12 +99,7 @@ export default function PrivacyPage() {
                   <div className={styles.privacy__requisite}>
                     <dt className={styles.privacy__requisiteLabel}>Телефон</dt>
                     <dd className={styles.privacy__requisiteValue}>
-                      <a
-                        className={styles.privacy__link}
-                        href={`tel:${PHONE_TEL}`}
-                      >
-                        {PHONE_DISPLAY}
-                      </a>
+                      <PrivacyPhoneLink />
                     </dd>
                   </div>
                 </dl>
@@ -132,7 +126,10 @@ export default function PrivacyPage() {
                 2.3. Веб-сайт — совокупность графических и информационных
                 материалов, а также программ для ЭВМ и баз данных,
                 обеспечивающих их доступность в сети интернет по сетевому адресу{" "}
-                <a className={styles.privacy__link} href="https://verix-cert.ru">
+                <a
+                  className={styles.privacy__link}
+                  href="https://verix-cert.ru"
+                >
                   https://verix-cert.ru
                 </a>
                 .
@@ -171,7 +168,10 @@ export default function PrivacyPage() {
                 2.8. Персональные данные — любая информация, относящаяся прямо
                 или косвенно к определенному или определяемому Пользователю
                 веб-сайта{" "}
-                <a className={styles.privacy__link} href="https://verix-cert.ru"> 
+                <a
+                  className={styles.privacy__link}
+                  href="https://verix-cert.ru"
+                >
                   https://verix-cert.ru
                 </a>
                 .
@@ -456,8 +456,8 @@ export default function PrivacyPage() {
             <ul className={styles.privacy__bullets}>
               <li>посетители веб-сайта;</li>
               <li>
-                лица, обратившиеся к Оператору по телефону, электронной почте или
-                через мессенджеры/социальные сети.
+                лица, обратившиеся к Оператору по телефону, электронной почте
+                или через мессенджеры/социальные сети.
               </li>
             </ul>
 
@@ -599,13 +599,13 @@ export default function PrivacyPage() {
               </li>
               <li>
                 8.5. Вся информация, которая собирается сторонними сервисами, в
-                том числе сервисами веб-аналитики (ООО «ЯНДЕКС»),
-                хранится и обрабатывается указанными лицами (Операторами) в
-                соответствии с их Пользовательским соглашением и Политикой
-                конфиденциальности. Субъект персональных данных обязан
-                самостоятельно ознакомиться с указанными документами. Оператор
-                не несет ответственность за действия третьих лиц, в том числе
-                указанных в настоящем пункте поставщиков услуг.
+                том числе сервисами веб-аналитики (ООО «ЯНДЕКС»), хранится и
+                обрабатывается указанными лицами (Операторами) в соответствии с
+                их Пользовательским соглашением и Политикой конфиденциальности.
+                Субъект персональных данных обязан самостоятельно ознакомиться с
+                указанными документами. Оператор не несет ответственность за
+                действия третьих лиц, в том числе указанных в настоящем пункте
+                поставщиков услуг.
               </li>
               <li>
                 8.6. Установленные субъектом персональных данных запреты на

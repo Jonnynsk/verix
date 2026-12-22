@@ -1,6 +1,10 @@
 import Script from "next/script";
 
 export const YandexMetrika = () => {
+  if (process.env.NODE_ENV !== "production") {
+    return null;
+  }
+
   return (
     <>
       <Script
