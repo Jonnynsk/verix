@@ -1,0 +1,40 @@
+@use "../../../styles" as *;
+
+.hero {
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: $page-padding-x-mobile;
+  padding-block: 3rem 4rem;
+  background: $color-white;
+  border-bottom: 1px solid $color-slate-200;
+
+  @media (min-width: $bp-md) {
+    padding-inline: 1.5rem;
+  }
+
+  &__inner {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    font-weight: 700;
+    color: $color-slate-900;
+    max-width: 54rem;
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: $color-slate-600;
+    max-width: 48rem;
+  }
+}

@@ -3,17 +3,16 @@
 .section {
   width: 100%;
   padding-inline: $page-padding-x-mobile;
-  padding-block: $space-10 $space-12;
+  padding-block: $space-10 $space-10;
   background: $color-slate-50;
 
   @media (min-width: $bp-md) {
-    padding-inline: $page-padding-x-tablet;
-    padding-block: $space-12 $space-14;
+    padding-inline: 1.5rem;
+    padding-block: $space-12 $space-10;
   }
 
   @media (min-width: $bp-lg) {
-    padding-inline: $page-padding-x-wide;
-    padding-block: $space-13 $space-14;
+    padding-block: $space-13 $space-10;
   }
 
   &__inner {
@@ -89,13 +88,26 @@
     border-radius: $radius-lg;
     box-shadow: $shadow-xs;
     overflow-x: auto;
+
+    @media (max-width: #{$bp-md - 1px}) {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
   }
 
   &__table {
+    display: none;
     width: 100%;
     border-collapse: collapse;
     text-align: left;
     font-size: $font-size-body;
+
+    @media (min-width: $bp-md) {
+      display: table;
+    }
 
     th {
       padding: $space-4 $space-6;
@@ -132,6 +144,87 @@
     text-align: center;
     color: $color-slate-500;
     font-size: $font-size-body;
+
+    @media (max-width: #{$bp-md - 1px}) {
+      background: $color-white;
+      border: 1px solid $color-slate-200;
+      border-radius: $radius-lg;
+    }
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: $bp-md) {
+      display: none;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    padding: $space-4;
+    background: $color-white;
+    border: 1px solid $color-slate-200;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-xs;
+  }
+
+  &__cardName {
+    margin: 0;
+    font-size: $font-size-body;
+    font-weight: 600;
+    line-height: 1.4;
+    color: $color-slate-900;
+  }
+
+  &__docs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__doc {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: $space-1 $space-3;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $color-white;
+    border-radius: $radius-full;
+  }
+
+  &__doc_certificate {
+    background: $gradient-icon-blue;
+  }
+
+  &__doc_declaration {
+    background: $gradient-icon-purple;
+  }
+
+  &__doc_sgr {
+    background: $gradient-icon-cyan;
+  }
+
+  &__doc_refusal {
+    background: $gradient-icon-amber;
+  }
+
+  &__doc_voluntary {
+    background: $gradient-icon-emerald;
+  }
+
+  &__doc_neutral {
+    color: $color-slate-600;
+    background: $color-slate-100;
   }
 
   &__button {
@@ -152,6 +245,79 @@
     &:hover {
       background: $color-cyan-100;
       border-color: $color-cyan-400;
+      cursor: pointer;
+    }
+  }
+
+  &__cardButton {
+    width: 100%;
+    min-height: 40px;
+    padding: $space-1 $space-4;
+  }
+
+  &__missing {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+    margin-top: $space-6;
+    padding: $space-6;
+    background: linear-gradient(
+      135deg,
+      rgba($color-cyan-600, 0.06) 0%,
+      rgba($color-cyan-600, 0.02) 100%
+    );
+    border: 1px solid rgba($color-cyan-600, 0.2);
+    border-radius: 20px;
+
+    @media (min-width: $bp-md) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: $space-8;
+      padding: $space-8 $space-9;
+    }
+  }
+
+  &__missingText {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__missingTitle {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: $color-slate-900;
+  }
+
+  &__missingHint {
+    margin: 0;
+    max-width: 46rem;
+    font-size: $font-size-body;
+    line-height: 1.5;
+    color: $color-slate-600;
+  }
+
+  &__missingButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 48px;
+    padding: $space-3 $space-6;
+    font-size: $font-size-body;
+    font-weight: 600;
+    color: $color-white;
+    background: $gradient-primary-cta;
+    border: none;
+    border-radius: $radius-md;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      filter: brightness(0.96);
     }
   }
 }

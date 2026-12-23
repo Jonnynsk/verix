@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { ymFunc } from "@/helpers";
 import { ETargets } from "@/constants/site";
 
@@ -13,8 +13,6 @@ interface OrderModalProps {
 }
 
 export function OrderModal({ isOpen, onClose, productName }: OrderModalProps) {
-  const [copied, setCopied] = useState(false);
-
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -29,20 +27,12 @@ export function OrderModal({ isOpen, onClose, productName }: OrderModalProps) {
     }
   }, [isOpen, onClose]);
 
-  if (!isOpen || !productName) return null;
+  if (!isOpen) return null;
 
-  const message = `Здравствуйте! Меня интересует оформление документов на товар: ${productName}. Подскажите стоимость и сроки?`;
+  const message = productName
+    ? `Здравствуйте! Меня интересует оформление документов на товар: ${productName}. Подскажите стоимость и сроки?`
+    : "Здравствуйте! Не нашёл свой товар в списке. Подскажите, какой документ нужен, стоимость и сроки?";
   const encodedMessage = encodeURIComponent(message);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(message);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy:", err);
-    }
-  };
 
   return (
     <div className={styles.modal}>
@@ -59,7 +49,16 @@ export function OrderModal({ isOpen, onClose, productName }: OrderModalProps) {
         <header className={styles.modal__header}>
           <h2 className={styles.modal__title}>Оставить заявку</h2>
           <p className={styles.modal__product}>
-            Товар: <strong style={{ fontWeight: 600 }}>{productName}</strong>
+            {productName ? (
+              <>
+                Товар:{" "}
+                <strong className={styles.modal__productName}>
+                  {productName}
+                </strong>
+              </>
+            ) : (
+              "Напишите название товара — подскажем, какой документ нужен"
+            )}
           </p>
         </header>
 
@@ -91,13 +90,6 @@ export function OrderModal({ isOpen, onClose, productName }: OrderModalProps) {
           >
             ВКонтакте
           </a>
-        </div>
-
-        <div className={styles.modal__clipboard}>
-          <p className={styles.modal__clipboardText}>{message}</p>
-          <button onClick={handleCopy} className={styles.modal__copyBtn}>
-            {copied ? "Скопировано ✓" : "Скопировать текст"}
-          </button>
         </div>
       </div>
     </div>

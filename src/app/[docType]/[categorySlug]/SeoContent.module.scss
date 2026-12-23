@@ -3,7 +3,7 @@
 .section {
   box-sizing: border-box;
   width: 100%;
-  padding-inline: 1.5rem;
+  padding-inline: $page-padding-x-mobile;
   padding-block: 3rem 4rem;
   background: $color-white;
   border-bottom: 1px solid $color-slate-200;

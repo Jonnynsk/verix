@@ -56,6 +56,10 @@
     color: $color-slate-600;
   }
 
+  &__productName {
+    font-weight: 600;
+  }
+
   &__icon {
     display: none;
   }
@@ -81,40 +85,5 @@
     &--wa { background: #25D366; &:hover { background: #1ebe57; } }
     &--tg { background: #0088cc; &:hover { background: #0077b5; } }
     &--vk { background: #0077ff; &:hover { background: #0066d6; } }
-  }
-
-  &__clipboard {
-    margin-top: $space-6;
-    padding: $space-4;
-    background: $color-slate-50;
-    border-radius: 12px;
-    border: 1px solid $color-slate-200;
-  }
-
-  &__clipboardText {
-    margin: 0;
-    font-size: 0.875rem;
-    color: $color-slate-600;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    line-height: 1.5;
-  }
-
-  &__copyBtn {
-    display: block;
-    width: 100%;
-    margin-top: $space-3;
-    padding: $space-2;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: $color-slate-700;
-    cursor: pointer;
-    background: $color-white;
-    border: 1px solid $color-slate-400;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    &:hover { background: $color-slate-100; border-color: $color-slate-400; }
   }
 }

@@ -5,10 +5,11 @@ import hubsData from "@/data/hubs.json";
 import productsData from "@/data/products.json";
 import { ProductsTable } from "./ProductsTable";
 import { SeoContent } from "./SeoContent";
-import { DocInfoNotice } from "./DocInfoNotice";
 // import { SocialCta } from "@/components/SocialCta";
 import { seoPathUrl, SEO_CANONICAL_URL, SEO_SITE_NAME } from "@/constants/seo";
 import { PHONE_TEL, SITE_EMAIL } from "@/constants/site";
+
+import styles from "./page.module.scss";
 
 interface PageProps {
   params: Promise<{
@@ -145,50 +146,13 @@ export default async function ProgrammaticSeoPage({ params }: PageProps) {
       />
 
       {/* Hero Section */}
-      <section
-        style={{
-          boxSizing: "border-box",
-          width: "100%",
-          paddingInline: "1.5rem",
-          paddingBlock: "3rem 4rem",
-          background: "#ffffff",
-          borderBottom: "1px solid #e2e8f0",
-        }}
-        aria-labelledby="seo-hero-title"
-      >
-        <div
-          style={{
-            width: "100%",
-            maxWidth: "1200px",
-            marginInline: "auto",
-            display: "flex",
-            flexDirection: "column",
-            gap: "1.5rem",
-          }}
-        >
-          <h1
-            id="seo-hero-title"
-            style={{
-              margin: 0,
-              fontSize: "clamp(2rem, 4vw, 3rem)",
-              lineHeight: 1.15,
-              fontWeight: 700,
-              color: "#0f172a",
-              maxWidth: "54rem",
-            }}
-          >
+      <section className={styles.hero} aria-labelledby="seo-hero-title">
+        <div className={styles.hero__inner}>
+          <h1 id="seo-hero-title" className={styles.hero__title}>
             {hub.h1}
           </h1>
 
-          <p
-            style={{
-              margin: 0,
-              fontSize: "1.125rem",
-              lineHeight: 1.6,
-              color: "#475569",
-              maxWidth: "48rem",
-            }}
-          >
+          <p className={styles.hero__lead}>
             Найдите свой товар в списке ниже и оставьте заявку на бесплатный
             расчет стоимости оформления документов для маркетплейсов.
           </p>
@@ -197,9 +161,6 @@ export default async function ProgrammaticSeoPage({ params }: PageProps) {
 
       {/* Products Table Section with Search */}
       <ProductsTable products={categoryProducts} categoryTitle={hub.h1} />
-
-      {/* Info Notice Callout */}
-      <DocInfoNotice />
 
       {/* SEO HTML Text Section */}
       <SeoContent html={finalSeoHtml} />
