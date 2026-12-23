@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const TARGET_URL = "https://wa.me/+79538057999";
+const TARGET_URL = "https://wa.me/+79529037859";
 
 export const metadata: Metadata = {
   robots: {
