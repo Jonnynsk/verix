@@ -15,7 +15,7 @@ import { STREET_ADDRESS } from "@/constants/site";
 export const metadata: Metadata = {
   title: "О компании | Сертификационный центр ВЕРИКС",
   description:
-    "Официальное оформление документов для E-commerce. 5 лет опыта, прозрачные цены и прямая выгрузка в реестр Росаккредитации.",
+    "Официальное оформление документов для E-commerce. 10+ лет опыта, прозрачные цены и прямая выгрузка в реестр Росаккредитации.",
   alternates: { canonical: seoPathUrl("about") },
 };
 

@@ -26,6 +26,48 @@ interface ProductItem {
   [key: string]: any;
 }
 
+const VINITELNY_FIX: Record<string, string> = {
+  снастей: 'снасти',
+  'груминга и мужского бритья': 'груминг и мужское бритье',
+};
+
+const MIXED_ACCUSATIVE: Record<string, string> = {
+  электроника: 'электронику',
+  'бытовая техника': 'бытовую технику',
+  'детям и мамам': 'товары для детей и мам',
+  'красота и здоровье': 'красоту и здоровье',
+  канцелярия: 'канцелярию',
+  'галантерея и украшения': 'галантерею и украшения',
+  одежда: 'одежду',
+};
+
+function correctVinitelny(value: string): string {
+  const phrase = value.trim();
+  return VINITELNY_FIX[phrase] || phrase;
+}
+
+function replaceAfterNa(text: string, phrase: string): string {
+  const marker = ' на ';
+  const index = text.indexOf(marker);
+  if (index === -1 || !phrase) return text;
+
+  const head = text.slice(0, index + marker.length);
+  const rest = text.slice(index + marker.length);
+  const cuts = [' | ', ' для маркетплейсов', '?'];
+  let cut = rest.length;
+  let suffix = '';
+
+  for (const token of cuts) {
+    const tokenIndex = rest.indexOf(token);
+    if (tokenIndex >= 0 && tokenIndex < cut) {
+      cut = tokenIndex;
+      suffix = rest.slice(tokenIndex);
+    }
+  }
+
+  return `${head}${phrase}${suffix}`;
+}
+
 function parseExcel() {
   const rootDir = process.cwd();
   const excelPathTexts = path.join(rootDir, 'seo_structure_with_texts.xlsx');
@@ -87,16 +129,19 @@ function parseExcel() {
       const h1 = findVal(row, ['h1', 'заголовок']);
       const seoHtmlText = findVal(row, ['seo_html_текст', 'seo_html', 'html_текст', 'seo_html_text']);
 
-      const hubVinitelny = findVal(row, ['хаб_винительный', 'hub_vinitelny', 'винительн']) || row['Хаб_Винительный'] || row['хаб_винительный'] || '';
+      const hubVinitelny = correctVinitelny(
+        findVal(row, ['хаб_винительный', 'hub_vinitelny', 'винительн']) || row['Хаб_Винительный'] || row['хаб_винительный'] || '',
+      );
       const hubRoditelny = findVal(row, ['хаб_родительный', 'hub_roditelny', 'родительн']) || row['Хаб_Родительный'] || row['хаб_родительный'] || '';
 
       let finalH1 = h1 || title || categorySlug;
       if (hubVinitelny && finalH1.includes(' на ')) {
-        const parts = finalH1.split(' на ');
-        if (parts.length > 1) {
-          finalH1 = `${parts[0]} на ${hubVinitelny.toLowerCase()} для маркетплейсов`;
-        }
+        finalH1 = replaceAfterNa(finalH1, hubVinitelny.toLowerCase());
       }
+
+      const finalTitle = hubVinitelny && title.includes(' на ')
+        ? replaceAfterNa(title, hubVinitelny.toLowerCase())
+        : title;
 
       let finalSeoHtmlText = seoHtmlText || row['SEO_HTML_Текст'] || row['seo_html_текст'] || '';
       if (finalSeoHtmlText && hubRoditelny) {
@@ -112,7 +157,7 @@ function parseExcel() {
           docType,
           categorySlug,
           url,
-          title: title || finalH1,
+          title: finalTitle || finalH1,
           h1: finalH1,
           seoHtmlText: finalSeoHtmlText,
           hubVinitelny,
@@ -130,9 +175,14 @@ function parseExcel() {
     sheetData.forEach((row) => {
       const url = findVal(row, ['url', 'путь', 'ссылк']);
       const { docType, categorySlug } = parseUrlSlug(url);
-      const title = findVal(row, ['title', 'тайтл', 'мета']);
+      const rawTitle = findVal(row, ['title', 'тайтл', 'мета']);
       const h1 = findVal(row, ['h1', 'заголовок']);
       const seoHtmlText = findVal(row, ['seo_html_текст', 'seo_html', 'html_текст', 'seo_html_text']);
+      const mixedName = findVal(row, ['категория 1', 'сборный']).toLowerCase();
+      const mixedPhrase = MIXED_ACCUSATIVE[mixedName];
+      const title = mixedPhrase && rawTitle.includes(' на ')
+        ? replaceAfterNa(rawTitle, mixedPhrase)
+        : rawTitle;
 
       if (docType && categorySlug) {
         hubs.push({
