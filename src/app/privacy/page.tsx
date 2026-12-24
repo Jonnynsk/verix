@@ -7,7 +7,7 @@ import { PrivacyPhoneLink } from "./PrivacyPhoneLink";
 import styles from "./privacy.module.scss";
 
 export const metadata: Metadata = {
-  title: "Политика конфиденциальности | ВЕРИКС",
+  title: "Политика конфиденциальности",
   description:
     "Политика в отношении обработки персональных данных Сертификационного центра ВЕРИКС.",
   alternates: { canonical: seoPathUrl("privacy") },

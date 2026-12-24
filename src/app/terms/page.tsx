@@ -6,7 +6,7 @@ import { seoPathUrl, SEO_SITE_NAME } from "@/constants/seo";
 import styles from "../privacy/privacy.module.scss";
 
 export const metadata: Metadata = {
-  title: "Пользовательское соглашение | ВЕРИКС",
+  title: "Пользовательское соглашение",
   description:
     "Пользовательское соглашение и условия использования веб-сайта Сертификационного центра ВЕРИКС.",
   alternates: { canonical: seoPathUrl("terms") },

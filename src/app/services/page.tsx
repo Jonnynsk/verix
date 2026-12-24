@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     canonical: seoPathUrl(SERVICES_HUB_SLUG),
   },
   openGraph: {
-    title: SERVICES_HUB_META.title,
+    title: `${SERVICES_HUB_META.title} | ВЕРИКС`,
     description: SERVICES_HUB_META.description,
     url: seoPathUrl(SERVICES_HUB_SLUG),
     type: "website",
