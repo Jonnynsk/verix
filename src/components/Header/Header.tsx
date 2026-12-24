@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useState } from "react";
+import { OrderModal } from "@/components/OrderModal";
 import { NAV_ITEMS } from "./constants";
 import { HeaderActions } from "./HeaderActions";
 import { HeaderLogo } from "./HeaderLogo";
@@ -29,9 +30,15 @@ function MenuIcon({ open }: { open: boolean }) {
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [consultOpen, setConsultOpen] = useState(false);
   const panelId = useId();
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const closeConsult = useCallback(() => setConsultOpen(false), []);
+  const openConsult = useCallback(() => {
+    setMenuOpen(false);
+    setConsultOpen(true);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -43,11 +50,11 @@ export function Header() {
   }, [menuOpen, closeMenu]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    document.body.style.overflow = menuOpen || consultOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [menuOpen]);
+  }, [menuOpen, consultOpen]);
 
   return (
     <header className={styles.header}>
@@ -58,7 +65,7 @@ export function Header() {
             <HeaderNavDesktop items={NAV_ITEMS} />
           </div>
           <div className={styles["header__actions--desktop"]}>
-            <HeaderActions variant="inline" />
+            <HeaderActions variant="inline" onConsultClick={openConsult} />
           </div>
           <button
             type="button"
@@ -86,12 +93,17 @@ export function Header() {
               <HeaderNavMobile items={NAV_ITEMS} onNavigate={closeMenu} />
               <HeaderActions
                 variant="stacked"
-                onConsultClick={closeMenu}
+                onConsultClick={openConsult}
               />
             </div>
           </div>
         </div>
       </div>
+      <OrderModal
+        isOpen={consultOpen}
+        onClose={closeConsult}
+        variant="consult"
+      />
     </header>
   );
 }
