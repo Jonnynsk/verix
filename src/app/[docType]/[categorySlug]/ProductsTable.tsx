@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { OrderModal } from "./OrderModal";
+import { OrderModal } from "@/components/OrderModal";
 
 import styles from "./ProductsTable.module.scss";
 

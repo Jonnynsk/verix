@@ -1,7 +1,5 @@
 "use client";
 
-import { ScrollToAnchorLink } from "@/components/ScrollToAnchorLink";
-
 import { PHONE_DISPLAY, PHONE_TEL } from "./constants";
 import { ymFunc } from "@/helpers";
 import { ETargets } from "@/constants/site";
@@ -37,14 +35,13 @@ export function HeaderActions({
           {PHONE_DISPLAY}
         </a>
       </div>
-      <ScrollToAnchorLink
-        targetId="social-consult"
-        fallbackHref="/#social-consult"
+      <button
+        type="button"
         className={styles.headerActions__consult}
-        onNavigate={onConsultClick}
+        onClick={onConsultClick}
       >
         Консультация
-      </ScrollToAnchorLink>
+      </button>
     </div>
   );
 }

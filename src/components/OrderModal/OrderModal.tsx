@@ -1,18 +1,27 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { ymFunc } from "@/helpers";
 import { ETargets } from "@/constants/site";
 
 import styles from "./OrderModal.module.scss";
 
+type OrderModalVariant = "order" | "consult";
+
 interface OrderModalProps {
   isOpen: boolean;
   onClose: () => void;
-  productName: string | null;
+  productName?: string | null;
+  variant?: OrderModalVariant;
 }
 
-export function OrderModal({ isOpen, onClose, productName }: OrderModalProps) {
+export function OrderModal({
+  isOpen,
+  onClose,
+  productName = null,
+  variant = "order",
+}: OrderModalProps) {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -29,16 +38,20 @@ export function OrderModal({ isOpen, onClose, productName }: OrderModalProps) {
 
   if (!isOpen) return null;
 
-  const message = productName
-    ? `Здравствуйте! Меня интересует оформление документов на товар: ${productName}. Подскажите стоимость и сроки?`
-    : "Здравствуйте! Не нашёл свой товар в списке. Подскажите, какой документ нужен, стоимость и сроки?";
+  const isConsult = variant === "consult";
+  const message = isConsult
+    ? "Здравствуйте! Нужна консультация по оформлению документов. Подскажите стоимость и сроки?"
+    : productName
+      ? `Здравствуйте! Меня интересует оформление документов на товар: ${productName}. Подскажите стоимость и сроки?`
+      : "Здравствуйте! Моего товара нет в списке. Подскажите, какой документ нужен, стоимость и сроки?";
   const encodedMessage = encodeURIComponent(message);
 
-  return (
+  return createPortal(
     <div className={styles.modal}>
       <div className={styles.modal__overlay} onClick={onClose} />
       <div className={styles.modal__content}>
         <button
+          type="button"
           onClick={onClose}
           className={styles.modal__close}
           aria-label="Закрыть"
@@ -47,9 +60,13 @@ export function OrderModal({ isOpen, onClose, productName }: OrderModalProps) {
         </button>
 
         <header className={styles.modal__header}>
-          <h2 className={styles.modal__title}>Оставить заявку</h2>
+          <h2 className={styles.modal__title}>
+            {isConsult ? "Консультация" : "Оставить заявку"}
+          </h2>
           <p className={styles.modal__product}>
-            {productName ? (
+            {isConsult ? (
+              "Выберите удобный способ связи — подскажем документ, стоимость и сроки"
+            ) : productName ? (
               <>
                 Товар:{" "}
                 <strong className={styles.modal__productName}>
@@ -92,6 +109,7 @@ export function OrderModal({ isOpen, onClose, productName }: OrderModalProps) {
           </a>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { LEGAL_ENTITY, SITE_EMAIL } from "@/constants/site";
-import { SEO_SITE_NAME } from "@/constants/seo";
+import { seoPathUrl, SEO_SITE_NAME } from "@/constants/seo";
 
 import { PrivacyPhoneLink } from "./PrivacyPhoneLink";
 import styles from "./privacy.module.scss";
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Политика конфиденциальности | ВЕРИКС",
   description:
     "Политика в отношении обработки персональных данных Сертификационного центра ВЕРИКС.",
+  alternates: { canonical: seoPathUrl("privacy") },
 };
 
 export default function PrivacyPage() {
