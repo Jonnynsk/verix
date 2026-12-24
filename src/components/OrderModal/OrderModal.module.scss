@@ -24,6 +24,10 @@
     padding: $space-8;
     border-radius: 20px;
     box-shadow: $shadow-card-soft;
+
+    &:focus {
+      outline: none;
+    }
   }
 
   &__close {

@@ -21,6 +21,8 @@ interface PageProps {
 
 const hubs = hubsData as HubSeoData[];
 
+export const dynamicParams = false;
+
 function findHub(docType: string, categorySlug: string) {
   return hubs.find(
     (hub) => hub.docType === docType && hub.categorySlug === categorySlug,

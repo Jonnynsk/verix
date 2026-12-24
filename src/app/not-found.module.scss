@@ -1,0 +1,126 @@
+@use "../styles" as *;
+
+$border-slate-300: #cbd5e1;
+
+.notFound {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(100dvh - var(--header-offset));
+  display: flex;
+  align-items: center;
+  padding-inline: $page-padding-x-mobile;
+  padding-block: $space-12 $space-13;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, $color-cyan-50 0%, transparent 55%),
+    $color-white;
+
+  @media (min-width: $bp-md) {
+    padding-inline: $page-padding-x-tablet;
+    padding-block: $space-13 $space-14;
+  }
+
+  @media (min-width: $bp-lg) {
+    padding-inline: $page-padding-x-wide;
+    padding-block: $space-14 $space-15;
+  }
+
+  &__inner {
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-6;
+  }
+
+  &__code {
+    margin: 0;
+    font-size: clamp(5.5rem, 18vw, 8.5rem);
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    font-weight: 700;
+    background: $gradient-primary-cta;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: $tracking-tight-lg;
+    font-weight: 700;
+    color: $color-slate-900;
+    text-wrap: balance;
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: $font-size-lead;
+    line-height: 1.65;
+    color: $color-slate-600;
+    text-wrap: pretty;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-5;
+    margin-top: $space-3;
+  }
+
+  &__ctaPrimary,
+  &__ctaSecondary {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: $space-5 $space-9;
+    font-size: $font-size-body;
+    line-height: $line-height-body;
+    letter-spacing: $tracking-tight-md;
+    font-weight: $font-weight-regular;
+    text-decoration: none;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-xs;
+  }
+
+  &__ctaPrimary {
+    color: $color-white;
+    background: $gradient-primary-cta;
+    border: none;
+    transition: filter 0.15s ease;
+
+    &:hover {
+      filter: brightness(1.03);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-cyan-600;
+      outline-offset: 3px;
+    }
+  }
+
+  &__ctaSecondary {
+    color: $color-slate-900;
+    background: $color-white;
+    border: 2px solid $border-slate-300;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease;
+
+    &:hover {
+      background: $color-slate-50;
+      border-color: $color-slate-400;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-cyan-600;
+      outline-offset: 3px;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { ymFunc } from "@/helpers";
 import { ETargets } from "@/constants/site";
@@ -22,18 +22,56 @@ export function OrderModal({
   productName = null,
   variant = "order",
 }: OrderModalProps) {
+  const titleId = useId();
+  const descriptionId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") onClose();
-      };
-      window.addEventListener("keydown", handleKeyDown);
-      return () => {
-        document.body.style.overflow = "";
-        window.removeEventListener("keydown", handleKeyDown);
-      };
-    }
+    if (!isOpen) return;
+
+    previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+
+      const focusable = dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || active === dialog)) {
+        event.preventDefault();
+        last.focus();
+        return;
+      }
+
+      if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocusedRef.current?.focus();
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -49,7 +87,15 @@ export function OrderModal({
   return createPortal(
     <div className={styles.modal}>
       <div className={styles.modal__overlay} onClick={onClose} />
-      <div className={styles.modal__content}>
+      <div
+        ref={dialogRef}
+        className={styles.modal__content}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        tabIndex={-1}
+      >
         <button
           type="button"
           onClick={onClose}
@@ -60,10 +106,10 @@ export function OrderModal({
         </button>
 
         <header className={styles.modal__header}>
-          <h2 className={styles.modal__title}>
+          <h2 id={titleId} className={styles.modal__title}>
             {isConsult ? "Консультация" : "Оставить заявку"}
           </h2>
-          <p className={styles.modal__product}>
+          <p id={descriptionId} className={styles.modal__product}>
             {isConsult ? (
               "Выберите удобный способ связи — подскажем документ, стоимость и сроки"
             ) : productName ? (
