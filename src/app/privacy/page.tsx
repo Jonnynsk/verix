@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 
-import { LEGAL_ENTITY, SITE_EMAIL } from "@/constants/site";
+import { LEGAL_ENTITY } from "@/constants/site";
 import { seoPathUrl, SEO_SITE_NAME } from "@/constants/seo";
 
+import { PrivacyEmailLink } from "./PrivacyEmailLink";
 import { PrivacyPhoneLink } from "./PrivacyPhoneLink";
 import styles from "./privacy.module.scss";
 
@@ -89,12 +90,7 @@ export default function PrivacyPage() {
                   <div className={styles.privacy__requisite}>
                     <dt className={styles.privacy__requisiteLabel}>Email</dt>
                     <dd className={styles.privacy__requisiteValue}>
-                      <a
-                        className={styles.privacy__link}
-                        href={`mailto:${SITE_EMAIL}`}
-                      >
-                        {SITE_EMAIL}
-                      </a>
+                      <PrivacyEmailLink />
                     </dd>
                   </div>
                   <div className={styles.privacy__requisite}>
@@ -573,14 +569,8 @@ export default function PrivacyPage() {
                 8.3. В случае выявления неточностей в персональных данных
                 Пользователь может актуализировать их самостоятельно, путем
                 направления Оператору уведомления на адрес электронной почты
-                Оператора{" "}
-                <a
-                  className={styles.privacy__link}
-                  href={`mailto:${SITE_EMAIL}`}
-                >
-                  {SITE_EMAIL}
-                </a>{" "}
-                с пометкой «Актуализация персональных данных».
+                Оператора <PrivacyEmailLink /> с пометкой «Актуализация
+                персональных данных».
               </li>
               <li>
                 8.4. Срок обработки персональных данных определяется достижением
@@ -589,14 +579,8 @@ export default function PrivacyPage() {
                 законодательством. Пользователь может в любой момент отозвать
                 свое согласие на обработку персональных данных, направив
                 Оператору уведомление посредством электронной почты на
-                электронный адрес Оператора{" "}
-                <a
-                  className={styles.privacy__link}
-                  href={`mailto:${SITE_EMAIL}`}
-                >
-                  {SITE_EMAIL}
-                </a>{" "}
-                с пометкой «Отзыв согласия на обработку персональных данных».
+                электронный адрес Оператора <PrivacyEmailLink /> с пометкой
+                «Отзыв согласия на обработку персональных данных».
               </li>
               <li>
                 8.5. Вся информация, которая собирается сторонними сервисами, в
@@ -706,13 +690,7 @@ export default function PrivacyPage() {
                 12.1. Пользователь может получить любые разъяснения по
                 интересующим вопросам, касающимся обработки его персональных
                 данных, обратившись к Оператору с помощью электронной почты{" "}
-                <a
-                  className={styles.privacy__link}
-                  href={`mailto:${SITE_EMAIL}`}
-                >
-                  {SITE_EMAIL}
-                </a>
-                .
+                <PrivacyEmailLink />.
               </li>
               <li>
                 12.2. В данном документе будут отражены любые изменения политики

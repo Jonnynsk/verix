@@ -20,6 +20,7 @@ import {
   SEO_TITLE,
   SEO_TITLE_TEMPLATE,
 } from "@/constants/seo";
+import { EmailCopyGoal } from "@/components/Metrika/EmailCopyGoal";
 import { YandexMetrika } from "@/components/Metrika/yandex";
 
 import "./globals.css";
@@ -124,6 +125,7 @@ export default function RootLayout({
         <main id="main-content">{children}</main>
         <Footer />
         <CookieConsent privacyHref="/privacy" />
+        <EmailCopyGoal />
         <YandexMetrika />
       </body>
     </html>

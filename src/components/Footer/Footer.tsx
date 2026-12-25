@@ -1,5 +1,5 @@
 import { HeaderLogo } from "@/components/Header/HeaderLogo";
-import { LEGAL_ENTITY, SITE_ADDRESS, SITE_EMAIL } from "@/constants/site";
+import { LEGAL_ENTITY, SITE_ADDRESS } from "@/constants/site";
 import {
   FOOTER_COMPANY,
   FOOTER_LEGAL,
@@ -9,6 +9,7 @@ import {
 import { FooterLink } from "./FooterLink";
 import { FooterSocialIcons } from "./FooterSocialIcons";
 import { FooterPhoneLink } from "./FooterPhoneLink";
+import { FooterEmailLink } from "./FooterEmailLink";
 
 import styles from "./Footer.module.scss";
 
@@ -118,12 +119,7 @@ export function Footer() {
                   </span>
                   <div className={styles.footer__contactBody}>
                     <span className={styles.footer__contactLabel}>Email</span>
-                    <a
-                      className={`${styles.footer__contactValue}`}
-                      href={`mailto:${SITE_EMAIL}`}
-                    >
-                      {SITE_EMAIL}
-                    </a>
+                    <FooterEmailLink />
                   </div>
                 </div>
               </li>

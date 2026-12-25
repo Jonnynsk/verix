@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 
-import { LEGAL_ENTITY, SITE_EMAIL } from "@/constants/site";
+import { LEGAL_ENTITY } from "@/constants/site";
 import { seoPathUrl, SEO_SITE_NAME } from "@/constants/seo";
 
+import { PrivacyEmailLink } from "../privacy/PrivacyEmailLink";
 import styles from "../privacy/privacy.module.scss";
 
 export const metadata: Metadata = {
@@ -37,14 +38,7 @@ export default function TermsPage() {
               <li>
                 1.2. Владелец и администрация Веб-сайта: {LEGAL_ENTITY.name},
                 ИНН {LEGAL_ENTITY.inn}, ОГРНИП {LEGAL_ENTITY.ogrnip}, адрес:{" "}
-                {LEGAL_ENTITY.address}. Контакт:{" "}
-                <a
-                  className={styles.privacy__link}
-                  href={`mailto:${SITE_EMAIL}`}
-                >
-                  {SITE_EMAIL}
-                </a>
-                .
+                {LEGAL_ENTITY.address}. Контакт: <PrivacyEmailLink />.
               </li>
               <li>
                 1.3. Использование Веб-сайта означает согласие Пользователя с
